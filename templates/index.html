@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="post">
+    <input type="text" name="task" placeholder="Nueva tarea" required>
+    <button type="submit">Agregar</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        {{ task[1] }}
+        <a href="/edit/{{ task[0] }}">✏️</a>
+        <a href="/delete/{{ task[0] }}">❌</a>
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
